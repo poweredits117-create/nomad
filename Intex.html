@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NÖMAD | Tienda Oficial</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #111;
+        }
+
+        /* Barra de navegación superior */
+        header {
+            background-color: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e5e5;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .cart-info {
+            font-size: 14px;
+            font-weight: 600;
+            background: #111;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* Contenedor principal */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* Cuadrícula de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de cada prenda */
+        .product-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Selector de talla y botón */
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            font-weight: bold;
+        }
+
+        .btn-add {
+            background-color: #111;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #444;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado con NÖMAD arriba a la izquierda -->
+    <header>
+        <a href="#" class="logo">NÖMAD</a>
+        <div class="cart-info">Cesta: <span id="cart-count">0</span> artículos</div>
+    </header>
+
+    <!-- Catálogo de ropa -->
+    <main>
+        <h1 class="section-title">Nueva Colección</h1>
+
+        <div class="products-grid">
+            
+            <!-- Producto 1: Camiseta blanca -->
+            <div class="product-card">
+                <img src="camiseta-blanca.jpg" alt="Camiseta NÖMAD Brújula" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Camiseta Brújula Blanca</h2>
+                    <p class="product-price">29,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2: Sudadera negra -->
+            <div class="product-card">
+                <img src="sudadera-negra.jpg" alt="Sudadera con capucha NÖMAD" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Sudadera Zip NÖMAD Negra</h2>
+                    <p class="product-price">59,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3: Pantalón rosa -->
+            <div class="product-card">
+                <img src="pantalon-rosa.jpg" alt="Pantalón Jogger Rosa Flores" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Jogger Rosa Floral NÖMAD</h2>
+                    <p class="product-price">49,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4: Pantalón blanco -->
+            <div class="product-card">
+                <img src="pantalon-blanco.jpg" alt="Pantalón Jogger Blanco" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Jogger Blanco Clásico</h2>
+                    <p class="product-price">45,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 5: Gorra negra -->
+            <div class="product-card">
+                <img src="gorra-negra.jpg" alt="Gorra NÖMAD Negra" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Gorra Brújula Negra</h2>
+                    <p class="product-price">24,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>Talla Única</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 6: Pantalón lino blanco -->
+            <div class="product-card">
+                <img src="pantalon-lino.jpg" alt="Pantalón Live Every Moment" class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">Pantalón Lino "Live Every Moment"</h2>
+                    <p class="product-price">54,99 €</p>
+                    <div class="controls">
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                        </select>
+                        <button class="btn-add" onclick="addToCart()">Elegir</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 NÖMAD Clothing. Todos los derechos reservados.
+    </footer>
+
+    <!-- Pequeño script para que funcione el botón de elegir -->
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+        }
+    </script>
+
+</body>
+</html>
